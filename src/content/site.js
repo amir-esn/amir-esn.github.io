@@ -9,6 +9,12 @@ export const ui = {
   en: {
     name: 'Amirhosein Esnaasharan',
     role: 'Full-Stack & AI Developer',
+    seo: {
+      title: 'Amirhosein Esnaasharan | Full-Stack, React & Django Developer',
+      description: 'Full-stack, React, Django and Python developer building CRM and ERP software, Excel dashboards, business automation and AI tools. Open for freelance work.',
+      suffix: 'By Amirhosein Esnaasharan, full-stack developer.',
+      knows: ['Full-stack development', 'React', 'Django', 'Python', 'Artificial intelligence', 'CRM software', 'ERP software', 'Business automation', 'Excel dashboards', 'Business intelligence', 'Enterprise messaging'],
+    },
     headline: 'React.js · Django · Python · Excel & Business Intelligence',
     // Two parts: shown on two lines on wider screens.
     valueProp: ['Sales, inventory and customers', 'in one system.'],
@@ -28,7 +34,7 @@ export const ui = {
     ],
     about: [
       'I’m a full-stack and AI developer. Most of what I build is software a business uses every day: order and stock systems, dashboards, internal tools and document processing.',
-      'I work across the stack, from React interfaces and Django back ends to Excel workbooks and OCR pipelines, and pick whichever fits the problem and the people who will use it. I like replacing copy-and-paste work with a tool that keeps the numbers right and makes reporting easy.',
+      'I work across the stack, from React interfaces and Django back ends to Excel workbooks and OCR pipelines, and pick whichever fits the problem and the people who will use it. I like replacing copy-and-paste work with a tool that keeps the numbers right and makes reporting easy. As a full-stack, React, Django and Python developer I build CRM and ERP software, sales-management systems, Excel dashboards and business intelligence reports, business automation and enterprise messaging tools.',
     ],
     education: 'M.Sc. student in Artificial Intelligence & Robotics · B.Sc. in Computer Engineering · Harvard CS50 courses',
     categories: { fullstack: 'Full-Stack Development', ai: 'Artificial Intelligence', excel: 'Excel & Business Intelligence', automation: 'Business Automation' },
@@ -37,7 +43,7 @@ export const ui = {
     emptyCategory: 'No public case study in this category yet.',
     fullstackNote: 'Source code for client and product work is private. Live demos are available in a call.',
     problem: 'Business problem', solution: 'Solution', features: 'Features', tech: 'Technologies', architecture: 'Architecture', value: 'Business value', screenshots: 'Screenshots',
-    github: 'Source on GitHub', live: 'Open interactive demo', liveOnRequest: 'Request a live demo', similar: 'Request a similar project', back: 'All projects', notFound: 'Page not found', notFoundText: 'The address may be wrong or the page was moved.',
+    github: 'View on GitHub', live: 'Open interactive demo', liveOnRequest: 'Request a live demo', similar: 'Request a similar project', back: 'All projects', notFound: 'Page not found', notFoundText: 'The address may be wrong or the page was moved.',
     demoTitle: 'Arya Trade Management – Interactive Demo',
     demoText: 'Front-end only, with fictional data. It shows the dashboard and reports in a browser; it is not the Excel workbook and not a full-stack system.',
     howTitle: 'How I work',
@@ -58,6 +64,12 @@ export const ui = {
   fa: {
     name: 'امیرحسین اثنی‌عشران',
     role: 'توسعه‌دهنده Full-Stack و هوش مصنوعی',
+    seo: {
+      title: 'امیرحسین اثنی‌عشران | توسعه‌دهنده نرم‌افزار Full-Stack، React و Django',
+      description: 'توسعه‌دهنده نرم‌افزار و برنامه‌نویس پایتون: طراحی نرم‌افزار تحت وب، سیستم مدیریت فروش، CRM و ERP، اتوماسیون سازمانی و داشبورد مدیریتی با React و Django.',
+      suffix: 'توسط امیرحسین اثنی‌عشران، توسعه‌دهنده Full-Stack.',
+      knows: ['توسعه Full-Stack', 'React', 'Django', 'برنامه‌نویسی پایتون', 'هوش مصنوعی', 'CRM', 'ERP', 'اتوماسیون سازمانی', 'داشبورد Excel', 'هوش تجاری', 'سامانه پیام‌رسان سازمانی'],
+    },
     headline: 'React.js · Django · Python · Excel و هوش تجاری',
     valueProp: ['فروش، انبار و مشتریان،', 'در یک سیستم یکپارچه.'],
     intro: 'نرم‌افزار تحت وب، سیستم مدیریتی Excel و اتوماسیون، برای کسب‌وکارهایی که دیگر با فایل‌های پراکنده و گزارش دستی پیش نمی‌روند.',
@@ -76,7 +88,7 @@ export const ui = {
     ],
     about: [
       'توسعه‌دهنده Full-Stack و هوش مصنوعی هستم. بیشتر کارهایم نرم‌افزارهایی است که کسب‌وکارها هر روز با آن کار می‌کنند: سیستم سفارش و انبار، داشبورد، ابزارهای داخلی و پردازش اسناد.',
-      'از رابط React و بک‌اند Django تا فایل Excel و OCR کار می‌کنم و ابزاری را انتخاب می‌کنم که با مسئله و کاربرانش جور باشد. دوست دارم کارهای کپی و تایپ تکراری را با ابزاری جایگزین کنم که اعداد را درست نگه دارد و گزارش‌گیری را ساده کند.',
+      'از رابط React و بک‌اند Django تا فایل Excel و OCR کار می‌کنم و ابزاری را انتخاب می‌کنم که با مسئله و کاربرانش جور باشد. دوست دارم کارهای کپی و تایپ تکراری را با ابزاری جایگزین کنم که اعداد را درست نگه دارد و گزارش‌گیری را ساده کند. به‌عنوان توسعه‌دهنده نرم‌افزار و برنامه‌نویس پایتون، طراحی نرم‌افزار تحت وب، سیستم مدیریت فروش، CRM و ERP، اتوماسیون سازمانی و داشبورد مدیریتی را انجام می‌دهم.',
     ],
     education: 'دانشجوی کارشناسی ارشد هوش مصنوعی و رباتیک · کارشناس مهندسی کامپیوتر · دوره‌های CS50 هاروارد',
     categories: { fullstack: 'توسعه Full-Stack', ai: 'هوش مصنوعی', excel: 'Excel و هوش تجاری', automation: 'اتوماسیون کسب‌وکار' },
@@ -85,7 +97,7 @@ export const ui = {
     emptyCategory: 'در این دسته هنوز نمونه‌کار عمومی منتشر نشده است.',
     fullstackNote: 'کد پروژه‌های مشتریان و محصولات خصوصی است. دموی زنده را در جلسه آنلاین نشان می‌دهم.',
     problem: 'مسئله کسب‌وکار', solution: 'راهکار', features: 'امکانات', tech: 'فناوری‌ها', architecture: 'معماری', value: 'ارزش تجاری', screenshots: 'تصاویر',
-    github: 'کد در GitHub', live: 'باز کردن دموی تعاملی', liveOnRequest: 'درخواست دموی زنده', similar: 'درخواست پروژه مشابه', back: 'همه نمونه‌کارها', notFound: 'صفحه پیدا نشد', notFoundText: 'نشانی ممکن است اشتباه باشد یا صفحه جابه‌جا شده باشد.',
+    github: 'مشاهده در GitHub', live: 'باز کردن دموی تعاملی', liveOnRequest: 'درخواست دموی زنده', similar: 'درخواست پروژه مشابه', back: 'همه نمونه‌کارها', notFound: 'صفحه پیدا نشد', notFoundText: 'نشانی ممکن است اشتباه باشد یا صفحه جابه‌جا شده باشد.',
     demoTitle: 'دموی تعاملی مدیریت تجارت آریا',
     demoText: 'فقط سمت کاربر و با داده فرضی؛ داشبورد و گزارش‌ها را در مرورگر نشان می‌دهد. فایل Excel یا سامانه Full-Stack نیست.',
     howTitle: 'روند همکاری',
