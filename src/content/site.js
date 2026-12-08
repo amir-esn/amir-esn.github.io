@@ -118,7 +118,7 @@ export const ui = {
 };
 
 export const skills = {
-  fullstack: ['React.js', 'JavaScript', 'Django', 'Django REST Framework', 'REST API', 'MySQL / SQL', 'MUI', 'ASP.NET 8', 'WebSocket', 'Docker'],
+  fullstack: ['React.js', 'JavaScript', 'Django', 'Django REST Framework', 'REST API', 'MySQL / SQL', 'MUI', 'ASP.NET 8', 'Docker'],
   ai: ['Python', 'Machine Learning', 'Deep Learning', 'Computer Vision', 'OCR', 'Persian OCR', 'Image Processing', 'OpenCV'],
   excel: ['Advanced Excel', 'Interactive Dashboards', 'Sales Analytics', 'Financial Reporting', 'Inventory Management', 'KPI Design'],
   automation: ['Python Automation', 'Document Processing', 'Custom Business Software', 'Reporting Systems'],
@@ -132,7 +132,7 @@ export const services = [
   { id: 'software', group: 'business', en: ['Business Software Development', 'Internal tools for a specific process when off-the-shelf software does not fit.'], fa: ['توسعه نرم‌افزار کسب‌وکار', 'ابزار داخلی برای یک فرایند مشخص، وقتی نرم‌افزار آماده جواب نمی‌دهد.'] },
   { id: 'web', group: 'web', en: ['Full-Stack Web Applications', 'React front end, Django back end, user roles and an API; deployable with Docker on your server.'], fa: ['وب‌اپلیکیشن Full-Stack', 'فرانت‌اند React، بک‌اند Django، نقش‌های کاربری و API؛ قابل استقرار با Docker روی سرور شما.'] },
   { id: 'appointments', group: 'web', en: ['Appointment Automation', 'Online booking and schedule management in place of phone calls and paper diaries.'], fa: ['اتوماسیون نوبت‌دهی', 'رزرو آنلاین و مدیریت برنامه به‌جای تماس تلفنی و دفتر کاغذی.'] },
-  { id: 'chat', group: 'web', en: ['Online Chat Automation', 'Internal chat with rooms and real-time messages, hosted where you choose.'], fa: ['اتوماسیون چت آنلاین', 'چت داخلی با اتاق‌ها و پیام بلادرنگ، روی سروری که خودتان انتخاب می‌کنید.'] },
+  { id: 'chat', group: 'web', en: ['Online Chat Automation', 'Internal chat with rooms and messages, hosted where you choose.'], fa: ['اتوماسیون چت آنلاین', 'چت داخلی با اتاق‌ها و پیام، روی سروری که خودتان انتخاب می‌کنید.'] },
   { id: 'python', group: 'web', en: ['Python Process Automation', 'Scripts for repetitive file, data and report work.'], fa: ['اتوماسیون فرایند با Python', 'اسکریپت برای کارهای تکراری فایل، داده و گزارش.'] },
   { id: 'ocr', group: 'ai', en: ['OCR & Document Processing', 'Text and field extraction from scanned documents, including Persian, tested on your samples first.'], fa: ['OCR و پردازش اسناد', 'استخراج متن و فیلد از اسناد اسکن‌شده، از جمله فارسی، ابتدا با آزمایش روی نمونه‌های شما.'] },
   { id: 'ai', group: 'ai', en: ['AI & Computer Vision', 'A small feasibility test on your images or data before committing to a larger build.'], fa: ['هوش مصنوعی و بینایی ماشین', 'آزمایش امکان‌پذیری کوچک روی تصاویر یا داده شما، پیش از تعهد به توسعه بزرگ.'] },
