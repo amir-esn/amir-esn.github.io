@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amirhoseinesnaasharan.github.io/sitemap.xml
