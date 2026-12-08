@@ -3,7 +3,8 @@
 // kind: 'case-study' (default) gets its own page and must fill every text field below.
 // kind: 'product' is commercial software with its own product page (see pages/ProductPage.jsx).
 //   Product sections appear only for the fields an entry fills in. spotlight: true = large block on the home page.
-// kind: 'private' is shown as a card only: name, status and summary, plus a "request a demo" link.
+// kind: 'private' is shown as a card only: name, card text and a "request a demo" link.
+// home: n puts the entry in the products section of the home page, in that order (card, highlights and forWho are used there).
 // Screenshots must come from the real project; never use mockups or stock images here.
 
 const repo = (name) => `https://github.com/amirhoseinesnaasharan/${name}`;
@@ -12,11 +13,14 @@ const shot = (src, en, fa) => ({ src, caption: L(en, fa) });
 
 export const projects = [
   {
-    slug: 'arya-trade-management', published: true, featured: true, categories: ['excel'],
+    slug: 'arya-trade-management', published: true, home: 3, categories: ['excel'],
+    card: L('A sales, inventory and receivables system in Excel, with no macros and a Persian management dashboard.', 'سیستم فروش، انبار و مطالبات در Excel، بدون ماکرو و با داشبورد مدیریتی فارسی.'),
+    highlights: L(['Dashboard with 12 KPIs and 6 filters', 'Stock levels and reorder suggestions', 'Receivables ageing and a printable invoice'], ['داشبورد با ۱۲ شاخص و ۶ فیلتر', 'موجودی انبار و پیشنهاد خرید', 'سنی‌بندی مطالبات و فاکتور چاپی']),
+    forWho: L('Trading, wholesale and distribution businesses', 'بازرگانی، عمده‌فروشی و شرکت‌های پخش'),
     name: L('Arya Trade Management System', 'سیستم مدیریت تجارت آریا'),
-    status: L('Excel product · fictional data', 'محصول Excel · داده فرضی'),
+    status: L('Excel product · demo data', 'محصول Excel · داده نمایشی'),
     summary: L('Sales, inventory and receivables in one Excel workbook, with a Persian management dashboard.', 'فروش، انبار و مطالبات در یک فایل Excel، با داشبورد مدیریتی فارسی.'),
-    problem: L('Sales, stock and payments kept in separate files are retyped and stop matching.', 'فروش، انبار و دریافت‌ها در فایل‌های جدا دوباره تایپ می‌شوند و با هم نمی‌خوانند.'),
+    problem: L('When sales, stock and payments live in separate files, the same numbers are typed again and again and slowly stop matching.', 'وقتی فروش، انبار و دریافت‌ها در فایل‌های جدا نگهداری می‌شوند، اعداد بارها دوباره تایپ می‌شوند و کم‌کم با هم نمی‌خوانند.'),
     solution: L('Each transaction is entered once; balances, stock and reports are calculated from it.', 'هر رویداد یک بار ثبت می‌شود و مانده، موجودی و گزارش‌ها از آن محاسبه می‌شوند.'),
     facts: [['22', L('worksheets', 'برگه')], ['10', L('charts', 'نمودار')], ['12', L('KPI cards', 'کارت شاخص')], ['6', L('dashboard filters', 'فیلتر داشبورد')]],
     features: L(
@@ -24,8 +28,8 @@ export const projects = [
       ['سفارش و فاکتور چاپی', 'مطالبات با سنی‌بندی و سقف اعتبار', 'موجودی و پیشنهاد خرید', 'سود عملیاتی برآوردی ماهانه', 'کنترل ورود داده در همه جدول‌ها', 'بدون ماکرو']),
     tech: ['Microsoft Excel', 'Structured tables', 'SUMIFS / INDEX-MATCH', 'Data validation', 'Jalali calendar'],
     architecture: L('Master data → transaction tables → derived balances → calculation sheet → dashboard and reports.', 'داده پایه ← جدول رویدادها ← مانده‌های محاسبه‌شده ← برگه محاسبات ← داشبورد و گزارش.'),
-    value: L('Suited to trading, wholesale and distribution teams that need one view of sales, stock and receivables. It is not double-entry accounting.', 'مناسب بازرگانی، عمده‌فروشی و پخش که دید یکپارچه از فروش، انبار و مطالبات می‌خواهند. نرم‌افزار حسابداری دوطرفه نیست.'),
-    imageNote: L('Rendered from the actual workbook with LibreOffice.', 'ساخته‌شده از خود فایل با LibreOffice.'),
+    value: L('Suited to trading, wholesale and distribution teams that need one view of sales, stock and receivables. It is not double-entry accounting.', 'برای شرکت‌های بازرگانی، عمده‌فروشی و پخش که می‌خواهند فروش، انبار و مطالبات را یک‌جا ببینند. این فایل نرم‌افزار حسابداری دوطرفه نیست.'),
+    imageNote: L('Rendered from the actual workbook with LibreOffice, using demo data.', 'تصاویر از خود فایل و با داده نمایشی تهیه شده‌اند.'),
     images: [
       shot('/images/arya/02-kpi-cards.png', 'Dashboard filters and KPI cards', 'فیلترها و کارت‌های شاخص داشبورد'),
       shot('/images/arya/03-sales-charts.png', 'Sales charts by month, category and product', 'نمودارهای فروش ماهانه، دسته و کالا'),
@@ -39,7 +43,10 @@ export const projects = [
   {
     // Commercial product. Everything below comes from the A&H product document and its screenshots.
     // Prices and licence terms are deliberately not stated: they are agreed per customer.
-    slug: 'ah-enterprise-platform', published: true, kind: 'product', spotlight: true, categories: ['fullstack', 'automation'],
+    slug: 'ah-enterprise-platform', published: true, kind: 'product', spotlight: true, home: 1, categories: ['fullstack', 'automation'],
+    card: L('A Persian ERP and CRM for customers, orders, stock and invoices, where every figure can be traced back to the document it came from.', 'ERP و CRM فارسی برای مدیریت مشتری، سفارش، انبار و فاکتور؛ هر عدد تا سند اصلی‌اش قابل پیگیری است.'),
+    highlights: L(['Stock reservation and partial delivery for every order', 'Invoices only from order lines, never above what remains', 'Receivables ageing, cheques and management reports'], ['رزرو موجودی و تحویل جزئی برای هر سفارش', 'صدور فاکتور فقط از اقلام سفارش، بدون بیش‌فاکتور', 'سن حساب‌ها، مدیریت چک و گزارش‌های مدیریتی']),
+    forWho: L('Distribution, trading and manufacturing teams of about 10 to 200 people', 'شرکت‌های پخش، بازرگانی و تولیدی حدود ۱۰ تا ۲۰۰ نفره'),
     name: L('A&H Enterprise Platform', 'سامانه یکپارچه A&H'),
     status: L('Commercial Software · ERP + CRM + HRM', 'نرم‌افزار تجاری · ERP + CRM + HRM'),
     summary: L('A Persian ERP and CRM where every stock figure and invoice can be traced back to the order it came from.', 'ERP و CRM فارسی که هر عدد موجودی و هر فاکتور را تا سفارش اصلی‌اش قابل ردیابی می‌کند.'),
@@ -111,9 +118,9 @@ export const projects = [
       ['Custom fields, business rules and workflows can be defined for your organization.', 'Customization, installation, data migration, training and support are offered as services; scope and fees are agreed per project.'],
       ['فیلد سفارشی، قانون کسب‌وکار و گردش کار برای سازمان شما قابل تعریف است.', 'سفارشی‌سازی، نصب، انتقال داده، آموزش و پشتیبانی به‌صورت خدمت ارائه می‌شود؛ محدوده و هزینه برای هر پروژه توافق می‌شود.']),
     licensing: L(
-      ['A&H is commercial software. The source code is not public and is not distributed.', 'License, subscription and support options and prices are offered per customer after a short needs review. Nothing on this page is a price quote.'],
-      ['A&H نرم‌افزار تجاری است. کد منبع عمومی نیست و توزیع نمی‌شود.', 'گزینه‌های لایسنس، اشتراک و پشتیبانی و قیمت‌ها پس از بررسی کوتاه نیاز، برای هر مشتری جداگانه ارائه می‌شود. هیچ‌چیز در این صفحه پیشنهاد قیمت نیست.']),
-    demoText: L('In a 30-minute private session we run the system with your own sample data and walk through the path from order to invoice together.', 'در یک جلسه خصوصی ۳۰ دقیقه‌ای، سامانه را با نمونه داده مجموعه شما اجرا می‌کنیم و مسیر سفارش تا فاکتور را با هم طی می‌کنیم.'),
+      ['A&H is commercial software. Its source code is not public and is not distributed.', 'Licence, subscription and support options are offered to each customer after we’ve talked about your needs. Nothing on this page is a price quote.'],
+      ['A&H نرم‌افزاری تجاری است و کد منبع آن منتشر یا توزیع نمی‌شود.', 'گزینه‌های لایسنس، اشتراک و پشتیبانی پس از آشنایی با نیاز شما، برای هر مجموعه جداگانه پیشنهاد می‌شود. مطالب این صفحه پیشنهاد قیمت به حساب نمی‌آید.']),
+    demoText: L('In a private online session of about 30 minutes, we go through the system together and I show the path from order to invoice with demo data.', 'در یک جلسه آنلاین خصوصی حدوداً ۳۰ دقیقه‌ای، سامانه را با هم مرور می‌کنیم و مسیر سفارش تا فاکتور را با داده نمایشی نشان می‌دهم.'),
     imageNote: L('Real screenshots of the running system with demo data from a fictional steel distributor.', 'تصاویر واقعی از سامانه در حال اجرا با داده نمایشی یک شرکت فرضی پخش آهن‌آلات.'),
     images: [
       shot('/images/ah/01-dashboard.jpg', 'Daily dashboard: what needs action today', 'داشبورد روزانه: کارهایی که امروز اقدام لازم دارند'),
@@ -135,36 +142,40 @@ export const projects = [
     ],
   },
   {
-    slug: 'appointment-automation', published: true, kind: 'private', categories: ['fullstack', 'automation'],
-    name: L('Appointment Booking Automation', 'اتوماسیون نوبت‌دهی'),
+    slug: 'appointment-automation', published: true, kind: 'private', home: 4, categories: ['fullstack', 'automation'],
+    card: L('Online appointment booking and schedule management, in place of phone calls and paper diaries.', 'رزرو آنلاین نوبت و مدیریت برنامه کاری، به‌جای تماس تلفنی و دفتر کاغذی.'),
+    name: L('Appointment Booking Automation (Nobat-yar)', 'اتوماسیون نوبت‌دهی (نوبت‌یار)'),
     status: L('Private project · demo on request', 'پروژه خصوصی · دمو در صورت درخواست'),
-    summary: L('A web application for online appointment booking (Nobat-yar). The source is private; I can run a live demo in a call.', 'وب‌اپلیکیشن رزرو آنلاین نوبت (نوبت‌یار). کد خصوصی است و دموی زنده آن را در جلسه آنلاین نشان می‌دهم.'),
+    summary: L('A web application for online appointment booking. The source is private; I can show a live demo in an online session.', 'وب‌اپلیکیشن رزرو آنلاین نوبت. کد آن خصوصی است و نسخه نمایشی را در یک جلسه آنلاین نشان می‌دهم.'),
   },
   {
     // Commercial product. Features are limited to what the three screenshots show. Back-end technology,
     // real-time delivery and encryption are not claimed until confirmed from the source.
-    slug: 'enterprise-messaging-platform', published: true, kind: 'product', categories: ['fullstack', 'automation'],
+    slug: 'enterprise-messaging-platform', published: true, kind: 'product', home: 2, categories: ['fullstack', 'automation'],
+    card: L('An internal workspace for conversations: private and group chats, company announcements and user management.', 'فضای گفت‌وگوی داخلی سازمان: پیام خصوصی و گروهی، اعلان‌های سازمانی و مدیریت کاربران.'),
+    highlights: L(['Private and group conversations with file sharing', 'Company announcements marked by priority', 'Users and groups managed from an admin panel'], ['گفت‌وگوی خصوصی و گروهی با ارسال فایل', 'اعلان‌های سازمانی با درجه اهمیت', 'مدیریت کاربران و گروه‌ها از پنل مدیریت']),
+    forWho: L('Organizations and teams that want work conversations kept apart from personal messengers', 'سازمان‌ها و تیم‌هایی که می‌خواهند گفت‌وگوی کاری از پیام‌رسان شخصی جدا باشد'),
     name: L('Enterprise Messaging & Collaboration Platform', 'سامانه پیام‌رسان و ارتباطات سازمانی'),
     status: L('Commercial Software · internal communication', 'نرم‌افزار تجاری · ارتباطات داخلی سازمان'),
-    summary: L('Internal communication for organizations: private and group conversations, user management, company announcements and a management dashboard.', 'سامانه یکپارچه ارتباطات داخلی سازمان با گفتگوی خصوصی و گروهی، مدیریت کاربران، اعلانات سازمانی و داشبورد مدیریتی.'),
+    summary: L('Internal communication for organizations: private and group conversations, user management, company announcements and a management dashboard.', 'سامانه یکپارچه ارتباطات داخلی سازمان با گفت‌وگوی خصوصی و گروهی، مدیریت کاربران، اعلانات سازمانی و داشبورد مدیریتی.'),
     overview: L(
       ['Colleagues talk privately or in groups, share files and images, and read company announcements in one Persian, right-to-left web application.',
        'Administrators manage users and groups from a separate panel, and each person sees unread messages, recent conversations and who is online on their dashboard.'],
-      ['همکاران به‌صورت خصوصی یا گروهی گفتگو می‌کنند، فایل و تصویر می‌فرستند و اعلانات سازمان را در یک نرم‌افزار تحت وب فارسی و راست‌به‌چپ می‌خوانند.',
-       'مدیران، کاربران و گروه‌ها را از پنل مدیریت جداگانه اداره می‌کنند و هر نفر در داشبورد خود پیام‌های خوانده‌نشده، آخرین گفتگوها و همکاران آنلاین را می‌بیند.']),
+      ['همکاران به‌صورت خصوصی یا گروهی گفت‌وگو می‌کنند، فایل و تصویر می‌فرستند و اعلانات سازمان را در یک نرم‌افزار تحت وب فارسی و راست‌به‌چپ می‌خوانند.',
+       'مدیران، کاربران و گروه‌ها را از پنل مدیریت جداگانه اداره می‌کنند و هر نفر در داشبورد خود پیام‌های خوانده‌نشده، آخرین گفت‌وگوها و همکاران آنلاین را می‌بیند.']),
     problems: L(
       [['Work chat on personal messengers', 'Work conversations are mixed with personal chats and stay outside the organization.'],
        ['Announcements get lost', 'Important notices are forwarded from group to group, and it is unclear who has read them.'],
        ['Departments out of step', 'Units coordinate by phone and scattered chats, so decisions and files are hard to find later.']],
-      [['گفتگوی کاری در پیام‌رسان شخصی', 'گفتگوهای کاری با گفتگوهای شخصی قاطی می‌شوند و بیرون از سازمان می‌مانند.'],
+      [['گفت‌وگوی کاری در پیام‌رسان شخصی', 'گفت‌وگوهای کاری با گفت‌وگوهای شخصی قاطی می‌شوند و بیرون از سازمان می‌مانند.'],
        ['اعلان‌هایی که گم می‌شوند', 'اطلاعیه‌های مهم از گروهی به گروه دیگر فرستاده می‌شوند و معلوم نیست چه کسی آن‌ها را خوانده است.'],
-       ['ناهماهنگی واحدها', 'واحدها با تلفن و گفتگوهای پراکنده هماهنگ می‌شوند و تصمیم‌ها و فایل‌ها بعداً پیدا نمی‌شوند.']]),
+       ['ناهماهنگی واحدها', 'واحدها با تلفن و گفت‌وگوهای پراکنده هماهنگ می‌شوند و تصمیم‌ها و فایل‌ها بعداً پیدا نمی‌شوند.']]),
     solution: L(
       ['One workspace for the whole organization: private and group conversations with replies and attachments, announcements marked by priority (normal, important, urgent), and a dashboard that shows what needs attention.'],
-      ['یک فضای کاری برای کل سازمان: گفتگوی خصوصی و گروهی با پاسخ به پیام و پیوست، اعلانات سازمانی با درجه اهمیت (عادی، مهم، فوری) و داشبوردی که کارهای نیازمند توجه را نشان می‌دهد.']),
+      ['یک فضای کاری برای کل سازمان: گفت‌وگوی خصوصی و گروهی با پاسخ به پیام و پیوست، اعلانات سازمانی با درجه اهمیت (عادی، مهم، فوری) و داشبوردی که کارهای نیازمند توجه را نشان می‌دهد.']),
     features: L(
       ['Internal communication dashboard', 'Private conversations', 'Group conversations', 'Online status of users', 'Pin and mute conversations', 'Conversation search', 'Reply to a specific message', 'File and image sharing', 'Company announcements with priority labels', 'User management', 'Group creation', 'Admin panel', 'Unread message counts', 'Persian right-to-left interface'],
-      ['داشبورد ارتباطات سازمانی', 'گفتگوی خصوصی', 'گفتگوی گروهی', 'نمایش وضعیت آنلاین کاربران', 'سنجاق و بی‌صدا کردن گفتگوها', 'جستجوی گفتگوها', 'پاسخ به پیام مشخص', 'ارسال فایل و تصویر', 'اعلانات سازمانی با درجه اهمیت', 'مدیریت کاربران', 'ایجاد گروه', 'پنل مدیریت', 'شمارش پیام‌های خوانده‌نشده', 'رابط کاربری فارسی و راست‌به‌چپ']),
+      ['داشبورد ارتباطات سازمانی', 'گفت‌وگوی خصوصی', 'گفت‌وگوی گروهی', 'نمایش وضعیت آنلاین کاربران', 'سنجاق و بی‌صدا کردن گفت‌وگوها', 'جستجوی گفت‌وگوها', 'پاسخ به پیام مشخص', 'ارسال فایل و تصویر', 'اعلانات سازمانی با درجه اهمیت', 'مدیریت کاربران', 'ایجاد گروه', 'پنل مدیریت', 'شمارش پیام‌های خوانده‌نشده', 'رابط کاربری فارسی و راست‌به‌چپ']),
     benefits: L(
       [['Internal communication in one place', 'Work conversations, files and announcements stay inside one system.'],
        ['Better coordination between staff', 'Conversations by person or by group, with replies tied to the message they answer.'],
@@ -172,11 +183,11 @@ export const projects = [
        ['Internal announcements that are seen', 'Announcements have their own section and priority, separate from chat.'],
        ['Less scattered work chat', 'Search and filters (all, unread, private, group) make past conversations easy to find.'],
        ['Team communication under management', 'Administrators control users and groups from the admin panel.']],
-      [['تمرکز ارتباطات داخلی', 'گفتگوهای کاری، فایل‌ها و اعلانات در یک سامانه می‌مانند.'],
-       ['هماهنگی بهتر کارکنان', 'گفتگوی فردی یا گروهی، با پاسخ‌هایی که به پیام اصلی متصل‌اند.'],
+      [['تمرکز ارتباطات داخلی', 'گفت‌وگوهای کاری، فایل‌ها و اعلانات در یک سامانه می‌مانند.'],
+       ['هماهنگی بهتر کارکنان', 'گفت‌وگوی فردی یا گروهی، با پاسخ‌هایی که به پیام اصلی متصل‌اند.'],
        ['ارتباط بین واحدها', 'گروه برای هر واحد یا پروژه، تا هر موضوع در جای خودش بماند.'],
-       ['اطلاع‌رسانی داخلی مؤثر', 'اعلانات بخش جدا و درجه اهمیت دارند و در میان گفتگوها گم نمی‌شوند.'],
-       ['کاهش پراکندگی گفتگوها', 'جستجو و فیلتر (همه، خوانده‌نشده، خصوصی، گروهی) پیدا کردن گفتگوهای قبلی را ساده می‌کند.'],
+       ['اطلاع‌رسانی داخلی مؤثر', 'اعلانات بخش جدا و درجه اهمیت دارند و در میان گفت‌وگوها گم نمی‌شوند.'],
+       ['کاهش پراکندگی گفت‌وگوها', 'جستجو و فیلتر (همه، خوانده‌نشده، خصوصی، گروهی) پیدا کردن گفت‌وگوهای قبلی را ساده می‌کند.'],
        ['مدیریت ارتباطات تیم‌ها', 'مدیر سیستم کاربران و گروه‌ها را از پنل مدیریت کنترل می‌کند.']]),
     audience: L(
       ['Factories', 'Manufacturing companies', 'Trading companies', 'Organizations and public bodies', 'Software companies', 'Support teams', 'Small and medium businesses'],
@@ -187,18 +198,18 @@ export const projects = [
       ['Users, groups and announcement categories are set up for your organization.', 'Branding, additional features and installation are offered as customization services; scope and fees are agreed per project.'],
       ['کاربران، گروه‌ها و دسته‌های اعلانات برای سازمان شما تنظیم می‌شوند.', 'برندینگ، امکانات اضافه و نصب به‌صورت خدمت سفارشی‌سازی ارائه می‌شود؛ محدوده و هزینه برای هر پروژه توافق می‌شود.']),
     licensing: L(
-      ['This is commercial software. The source code is not public and is not distributed.', 'Licence and support options and prices are offered per customer. Nothing on this page is a price quote.'],
-      ['این نرم‌افزار تجاری است. کد منبع عمومی نیست و توزیع نمی‌شود.', 'گزینه‌های لایسنس و پشتیبانی و قیمت‌ها برای هر مشتری جداگانه ارائه می‌شود. هیچ‌چیز در این صفحه پیشنهاد قیمت نیست.']),
+      ['This is commercial software. Its source code is not public and is not distributed.', 'Licence and support options are offered to each customer separately. Nothing on this page is a price quote.'],
+      ['این نرم‌افزار تجاری است و کد منبع آن منتشر یا توزیع نمی‌شود.', 'گزینه‌های لایسنس و پشتیبانی برای هر مجموعه جداگانه پیشنهاد می‌شود. مطالب این صفحه پیشنهاد قیمت به حساب نمی‌آید.']),
     demoText: L('In a private online session I show the system with demo data and we go through how it would fit your teams.', 'در یک جلسه آنلاین خصوصی، سامانه را با داده نمایشی نشان می‌دهم و با هم بررسی می‌کنیم که چطور با تیم‌های شما جور می‌شود.'),
     imageNote: L('Real screenshots of the running system with demo users and messages.', 'تصاویر واقعی از سامانه در حال اجرا با کاربران و پیام‌های نمایشی.'),
     images: [
-      shot('/images/chat/01-dashboard.webp', 'Dashboard: unread messages, conversations, groups, announcements and colleagues online', 'داشبورد: پیام‌های خوانده‌نشده، گفتگوها، گروه‌ها، اعلانات و همکاران آنلاین'),
-      shot('/images/chat/03-active-chat.webp', 'An active conversation with replies, attachments and the conversation list', 'گفتگوی فعال با پاسخ به پیام، پیوست و فهرست گفتگوها'),
-      shot('/images/chat/02-conversations.webp', 'Conversation list with search and filters: all, unread, private and group', 'فهرست گفتگوها با جستجو و فیلتر همه، خوانده‌نشده، خصوصی و گروهی'),
+      shot('/images/chat/01-dashboard.webp', 'Dashboard: unread messages, conversations, groups, announcements and colleagues online', 'داشبورد: پیام‌های خوانده‌نشده، گفت‌وگوها، گروه‌ها، اعلانات و همکاران آنلاین'),
+      shot('/images/chat/03-active-chat.webp', 'An active conversation with replies, attachments and the conversation list', 'گفت‌وگوی فعال با پاسخ به پیام، پیوست و فهرست گفت‌وگوها'),
+      shot('/images/chat/02-conversations.webp', 'Conversation list with search and filters: all, unread, private and group', 'فهرست گفت‌وگوها با جستجو و فیلتر همه، خوانده‌نشده، خصوصی و گروهی'),
     ],
   },
   {
-    slug: 'license-plate-recognition', published: true, categories: ['ai', 'automation'],
+    slug: 'license-plate-recognition', published: true, icon: 'scan', categories: ['ai', 'automation'],
     name: L('License Plate Recognition', 'تشخیص پلاک خودرو'), status: L('Prototype', 'نمونه آزمایشی'),
     summary: L('Desktop prototype that detects a plate and reads it with OCR.', 'نمونه دسکتاپ که پلاک را پیدا می‌کند و با OCR می‌خواند.'),
     problem: L('Typing plate numbers by hand at an entrance is slow and error-prone.', 'ثبت دستی پلاک در ورودی کند و پرخطاست.'),
@@ -210,7 +221,7 @@ export const projects = [
     images: [], github: repo('Automatic-Number-Plate-Recognition-ANPR-Application'),
   },
   {
-    slug: 'term-deposit-prediction', published: true, categories: ['ai'],
+    slug: 'term-deposit-prediction', published: true, icon: 'chart', categories: ['ai'],
     name: L('Bank Term Deposit Prediction', 'پیش‌بینی سپرده مدت‌دار بانکی'), status: L('Study project', 'پروژه مطالعاتی'),
     summary: L('Classification pipeline built to avoid data leakage.', 'خط لوله دسته‌بندی، ساخته‌شده برای جلوگیری از نشت داده.'),
     problem: L('A bank wants to prioritize which contacts to call.', 'بانک می‌خواهد اولویت تماس با مشتریان را مشخص کند.'),
@@ -222,7 +233,7 @@ export const projects = [
     images: [], github: repo('Bank-DepositPredictor'),
   },
   {
-    slug: 'solar-panel-micro-crack', published: true, categories: ['ai'],
+    slug: 'solar-panel-micro-crack', published: true, icon: 'grid', categories: ['ai'],
     name: L('Solar Panel Micro-Crack Detection', 'تشخیص ریزترک پنل خورشیدی'), status: L('Experimental · not validated', 'آزمایشی · ارزیابی‌نشده'),
     summary: L('Cell-level inspection experiment with a CNN.', 'آزمایش بازرسی سلولی با CNN.'),
     problem: L('Small cracks are hard to find by eye.', 'ترک‌های ریز با چشم سخت دیده می‌شوند.'),
@@ -234,7 +245,7 @@ export const projects = [
     images: [], github: repo('Micro-Crack-Detection'),
   },
   {
-    slug: 'clothing-segmentation', published: true, categories: ['ai'],
+    slug: 'clothing-segmentation', published: true, icon: 'eye', categories: ['ai'],
     name: L('Clothing Segmentation', 'بخش‌بندی پوشاک'), status: L('Training script', 'اسکریپت آموزش'),
     summary: L('U-Net with a MobileNetV2 encoder for 9 classes.', 'U-Net با کدگذار MobileNetV2 برای ۹ کلاس.'),
     problem: L('Separating garments in photos by hand is tedious.', 'جداسازی دستی لباس در عکس زمان‌بر است.'),
@@ -253,3 +264,5 @@ export const projects = [
 export const visible = projects.filter((p) => p.published);
 export const caseStudies = visible.filter((p) => p.kind !== 'private'); // every entry with its own page
 export const products = visible.filter((p) => p.kind === 'product');
+export const homeProducts = visible.filter((p) => p.home).sort((a, b) => a.home - b.home); // products section on the home page
+export const technical = caseStudies.filter((p) => p.icon); // open-source technical projects

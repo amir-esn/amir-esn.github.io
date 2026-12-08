@@ -11,9 +11,11 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
-for (const [name, tokens] of [['light', block(':root {')], ['dark', block(':root[data-theme="dark"] {')]]) {
+test('the default and data-theme blocks define the same dark theme', () => assert.deepEqual(block(':root {'), block(':root[data-theme="dark"] {')));
+
+for (const [name, tokens] of [['default', block(':root {')], ['dark', block(':root[data-theme="dark"] {')]]) {
   test(`${name} theme meets 4.5:1 for text`, () => {
-    for (const [fg, bg] of [['text', 'bg'], ['text', 'surface'], ['muted', 'bg'], ['muted', 'surface'], ['muted', 'surface-2'], ['accent', 'bg'], ['accent', 'surface'], ['on-accent', 'accent'], ['ok', 'surface'], ['warn', 'surface'], ['danger', 'surface'], ['bg', 'text']]) {
+    for (const [fg, bg] of [['text', 'bg'], ['text', 'surface'], ['muted', 'bg'], ['muted', 'surface'], ['muted', 'surface-2'], ['accent', 'bg'], ['accent', 'surface'], ['on-accent', 'accent'], ['ok', 'surface'], ['warn', 'surface'], ['danger', 'surface'], ['bg', 'text'], ['on-brand', 'brand'], ['accent', 'surface-2']]) {
       const r = ratio(tokens[fg], tokens[bg]);
       assert.ok(r >= 4.5, `${fg} on ${bg}: ${r.toFixed(2)}`);
     }
