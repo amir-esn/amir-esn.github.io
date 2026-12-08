@@ -77,15 +77,15 @@ export const projects = [
        ['ردپای کامل', 'هر تغییر با کاربر، زمان و دلیل ثبت می‌شود و حذف‌شدنی نیست.']]),
     chainNote: L('These rules are enforced in the back-end service layer, not only in the interface, so they also hold through the API.', 'این قواعد در لایه سرویس بک‌اند اجرا می‌شوند، نه فقط در رابط کاربری؛ بنابراین از طریق API هم برقرارند.'),
     features: L(
-      ['Stock ledger with full history', 'Stock reservation per order', 'Partial delivery with automatic remaining and shortage', 'Invoices and pro-formas from order lines, with over-invoicing control', 'Customer 360 profile: purchases, open invoices, balance, last conversation and contracts', 'Sales pipeline and salesperson performance', 'Cheques, collections and receivables ageing', 'Tasks, support tickets and real-time team chat', 'Role-based permissions and an audit trail that cannot be deleted', 'Persian RTL interface, Jalali dates and a full mobile layout'],
-      ['دفتر کل موجودی با تاریخچه کامل', 'رزرو موجودی برای هر سفارش', 'تحویل جزئی با محاسبه خودکار باقی‌مانده و کسری', 'فاکتور و پیش‌فاکتور از اقلام سفارش با کنترل بیش‌فاکتور', 'پروفایل ۳۶۰ مشتری: خریدها، فاکتورهای باز، مانده‌حساب، آخرین مکالمه و قراردادها', 'قیف فروش و عملکرد کارشناسان', 'چک، وصول و سن حساب‌ها', 'وظایف، تیکت پشتیبانی و چت تیمی بلادرنگ', 'دسترسی نقش‌محور و ردپای تغییرات غیرقابل حذف', 'رابط فارسی راست‌چین، تاریخ شمسی و نسخه کامل موبایل']),
+      ['Stock ledger with full history', 'Stock reservation per order', 'Partial delivery with automatic remaining and shortage', 'Invoices and pro-formas from order lines, with over-invoicing control', 'Customer 360 profile: purchases, open invoices, balance, last conversation and contracts', 'Sales pipeline and salesperson performance', 'Cheques, collections and receivables ageing', 'Tasks, support tickets and team chat', 'Role-based permissions and an audit trail that cannot be deleted', 'Persian RTL interface, Jalali dates and a full mobile layout'],
+      ['دفتر کل موجودی با تاریخچه کامل', 'رزرو موجودی برای هر سفارش', 'تحویل جزئی با محاسبه خودکار باقی‌مانده و کسری', 'فاکتور و پیش‌فاکتور از اقلام سفارش با کنترل بیش‌فاکتور', 'پروفایل ۳۶۰ مشتری: خریدها، فاکتورهای باز، مانده‌حساب، آخرین مکالمه و قراردادها', 'قیف فروش و عملکرد کارشناسان', 'چک، وصول و سن حساب‌ها', 'وظایف، تیکت پشتیبانی و چت تیمی', 'دسترسی نقش‌محور و ردپای تغییرات غیرقابل حذف', 'رابط فارسی راست‌چین، تاریخ شمسی و نسخه کامل موبایل']),
     // Module names as they appear in the product menu (see the screenshots).
     modules: [
       [L('Overview', 'نمای کلی'), L(['Dashboard', 'Executive dashboard', 'Customer dashboard', 'Reports'], ['داشبورد', 'داشبورد مدیریتی', 'داشبورد مشتری', 'گزارش‌گیری'])],
       [L('CRM and sales', 'CRM و فروش'), L(['Customers', 'Customer 360 profile', 'Customer segmentation', 'Sales opportunities', 'Pro-formas', 'Sales invoices', 'Salesperson performance'], ['مشتریان', 'پروفایل ۳۶۰ مشتری', 'گریدبندی مشتریان', 'فرصت‌های فروش', 'پیش‌فاکتور', 'فاکتور فروش', 'عملکرد کارشناسان'])],
       [L('Orders and inventory', 'سفارش و انبار'), L(['Orders', 'Stock reservations', 'Warehouses', 'Products'], ['سفارش‌ها', 'رزرو موجودی', 'انبارها', 'محصولات'])],
       [L('ERP and finance', 'ERP و مالی'), L(['Purchasing', 'Suppliers', 'Cheques and transactions', 'Receivables ageing', 'Contracts', 'Files and documents', 'Workflow', 'Approvals'], ['خرید', 'تأمین‌کنندگان', 'مالی و چک‌ها', 'سن حساب‌ها', 'قراردادها', 'فایل‌ها و اسناد', 'گردش کار', 'تأییدها'])],
-      [L('Communication', 'ارتباطات'), L(['Customer conversations', 'Correspondence', 'Notifications', 'Real-time chat', 'SMS', 'Bale messenger', 'System announcements'], ['مکالمات مشتری', 'مرکز مکاتبات', 'نوتیفیکیشن‌ها', 'چت بلادرنگ', 'پیامک', 'بله', 'اعلان‌های سیستمی'])],
+      [L('Communication', 'ارتباطات'), L(['Customer conversations', 'Correspondence', 'Notifications', 'Chat', 'SMS', 'Bale messenger', 'System announcements'], ['مکالمات مشتری', 'مرکز مکاتبات', 'نوتیفیکیشن‌ها', 'چت', 'پیامک', 'بله', 'اعلان‌های سیستمی'])],
       [L('Operations and HR', 'عملیات و منابع انسانی'), L(['Tasks and calendar', 'Support tickets', 'Organization structure', 'Shift management'], ['وظایف و تقویم', 'تیکت پشتیبانی', 'مدیریت سازمان', 'مدیریت شیفت‌ها'])],
       [L('Administration', 'مدیریت سیستم'), L(['Roles and permission matrix', 'User activity log', 'Database backups'], ['نقش‌ها و ماتریس دسترسی', 'گزارش فعالیت کاربران', 'بکاپ دیتابیس'])],
     ],
@@ -102,8 +102,8 @@ export const projects = [
        ['گزارش بدون جمع دستی', 'فروش دوره، سن حساب‌ها و چک‌های در خطر هر لحظه آماده است.'],
        ['مسئولیت شفاف', 'ورود، ویرایش، تأیید و حذف با مقدار قبل و بعد ثبت می‌شود.'],
        ['داده روی سرور خودتان', 'سامانه روی زیرساخت خود شما اجرا می‌شود.']]),
-    tech: ['Django', 'React', 'WebSocket', 'PostgreSQL / MySQL', 'Docker'],
-    techNote: L('Real-time chat and notifications over WebSocket. Role-based access with business permissions separated for creating, approving, reserving, delivering, cancelling and invoicing.', 'چت و اعلان بلادرنگ با WebSocket. دسترسی نقش‌محور با تفکیک مجوزهای ساخت سفارش، تأیید، رزرو، تحویل، لغو و صدور فاکتور.'),
+    tech: ['Django', 'React', 'PostgreSQL / MySQL', 'Docker'],
+    techNote: L('Role-based access with business permissions separated for creating, approving, reserving, delivering, cancelling and invoicing.', 'دسترسی نقش‌محور با تفکیک مجوزهای ساخت سفارش، تأیید، رزرو، تحویل، لغو و صدور فاکتور.'),
     deployment: L(
       ['On your own server: the whole system starts with Docker.', 'Automatic nightly backups, plus on-demand backup and restore from inside the system.', 'Other hosting arrangements can be discussed.'],
       ['روی سرور خودتان: کل سامانه با Docker راه‌اندازی می‌شود.', 'بکاپ خودکار شبانه، به‌همراه بکاپ فوری و بازیابی از داخل خود سامانه.', 'روش‌های دیگر میزبانی قابل گفت‌وگوست.']),
