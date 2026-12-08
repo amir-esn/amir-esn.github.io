@@ -34,7 +34,7 @@ export const projects = [
       shot('/images/arya/06-invoice.png', 'Printable A4 invoice', 'فاکتور چاپی A4'),
     ],
     cover: '/images/arya/featured.png', // dashboard top: KPI cards and the first charts, rendered from the workbook
-    github: repo('arya-trade-management-system'), demo: '/demo/',
+    demo: '/demo/',
   },
   {
     // Commercial product. Everything below comes from the A&H product document and its screenshots.
