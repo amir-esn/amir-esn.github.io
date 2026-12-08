@@ -10,7 +10,6 @@ import OrdersTab from './tabs/OrdersTab.jsx';
 import CustomersTab from './tabs/CustomersTab.jsx';
 import ProductsTab from './tabs/ProductsTab.jsx';
 import InventoryTab from './tabs/InventoryTab.jsx';
-import ThemeToggle from '../../components/ThemeToggle.jsx';
 import Brand from '../../components/Brand.jsx';
 import { EMAIL } from '../../content/site.js';
 import { mailto, applyDocumentLang } from '../../lib/route.js';
@@ -47,7 +46,6 @@ export default function DemoApp() {
           <span className="demo-title">{t.title} <span className="badge accent">{t.badge}</span></span>
           <div className="tools">
             <button type="button" className="lang" onClick={switchLang} lang={lang === 'fa' ? 'en' : 'fa'}>{t.other}</button>
-            <ThemeToggle label={t.theme} />
           </div>
         </div>
       </header>

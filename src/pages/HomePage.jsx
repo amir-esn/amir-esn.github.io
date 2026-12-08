@@ -1,21 +1,19 @@
-import { Hero, Problems, CommercialSoftware, About, Skills, Services, FeaturedProject, LiveDemo, Contact } from '../features/portfolio/Sections.jsx';
+import { Hero, Products, Services, Process, About, Faq } from '../features/portfolio/Sections.jsx';
 import PortfolioGrid from '../features/portfolio/PortfolioGrid.jsx';
 import HireForm from '../features/portfolio/HireForm.jsx';
 
+// Real work first: products right after the hero, then services and technical projects.
 export default function HomePage(props) {
   return (
     <>
       <Hero {...props} />
-      <Problems {...props} />
-      <FeaturedProject {...props} />
-      <CommercialSoftware {...props} />
-      <PortfolioGrid {...props} />
+      <Products {...props} />
       <Services {...props} />
-      <Skills {...props} />
+      <PortfolioGrid {...props} />
+      <Process {...props} />
       <About {...props} />
-      <LiveDemo {...props} />
+      <Faq {...props} />
       <HireForm {...props} />
-      <Contact {...props} />
     </>
   );
 }

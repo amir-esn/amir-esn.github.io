@@ -22,7 +22,8 @@ export default function Gallery({ images, lang, labels }) {
         {images.map((img, i) => (
           <figure key={img.src} className={img.src.includes('mobile') ? 'shot shot-mobile' : 'shot'}>
             <a href={img.src} aria-label={`${labels.open}: ${img.caption[lang]}`} onClick={(e) => { e.preventDefault(); setIndex(i); }}>
-              <img src={img.src} alt={img.caption[lang]} loading="lazy" />
+              <img src={img.src} alt={img.caption[lang]} loading="lazy" decoding="async" />
+              <span className="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8M10.5 7.5v6M7.5 10.5h6" /></svg></span>
             </a>
             <figcaption>{img.caption[lang]}</figcaption>
           </figure>

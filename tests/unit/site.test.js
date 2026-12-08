@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { projects, visible, caseStudies, products } from '../../src/content/projects.js';
-import { ui, services, TELEGRAM, PHOTO } from '../../src/content/site.js';
+import { projects, visible, caseStudies, products, homeProducts, technical } from '../../src/content/projects.js';
+import { ui, services, TELEGRAM, PHOTO, PHOTO_LARGE } from '../../src/content/site.js';
 import { T } from '../../src/features/arya-demo/i18n.js';
 import { parsePath, mailto } from '../../src/lib/route.js';
 
@@ -42,11 +42,27 @@ test('the CRM entry stays hidden until the catalog is added', () => {
   assert.equal(projects.find((p) => p.slug === 'crm').published, false);
 });
 
-test('the profile photo and featured project images exist', () => {
-  assert.ok(existsSync(new URL('../../public/images/profile.jpg', import.meta.url)));
-  const featured = visible.filter((p) => p.featured);
-  assert.equal(featured.length, 1);
-  assert.ok(featured[0].images.length >= 2 && featured[0].facts.length === 4);
+test('home products: real products in a fixed order, each with a short card text in both languages', () => {
+  assert.deepEqual(homeProducts.map((p) => p.slug), ['ah-enterprise-platform', 'enterprise-messaging-platform', 'arya-trade-management', 'appointment-automation']);
+  for (const p of homeProducts) {
+    both(p.card, p.slug, 'card');
+    if (p.highlights) assert.ok(p.highlights.en.length <= 3 && p.highlights.en.length === p.highlights.fa.length, `${p.slug}.highlights`);
+    if (p.forWho) both(p.forWho, p.slug, 'forWho');
+  }
+  const arya = homeProducts.find((p) => p.slug === 'arya-trade-management');
+  assert.equal(arya.github, 'https://github.com/amirhoseinesnaasharan/arya-trade-management-showcase');
+  assert.equal(arya.demo, '/demo/');
+  assert.ok(existsSync(new URL(`../../public${arya.cover}`, import.meta.url)));
+});
+
+test('technical projects each link to a public GitHub repository', () => {
+  assert.equal(technical.length, 4);
+  for (const p of technical) assert.match(p.github, /^https:\/\/github\.com\/amirhoseinesnaasharan\//);
+});
+
+test('no invented statistics or percentages in the visible text', () => {
+  const text = JSON.stringify(ui);
+  assert.doesNotMatch(text, /\d+\s*%|\d+\+\s*(clients|projects|years)|مشتری راضی|سال تجربه/i);
 });
 
 test('slugs are unique', () => assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length));
@@ -94,8 +110,8 @@ test('messaging product: dashboard is the main image and unconfirmed technology 
   assert.doesNotMatch(text, /WebSocket|real-time|realtime|بلادرنگ|encrypt|رمزنگاری|Django|React|PostgreSQL|MySQL|Docker/i);
 });
 
-test('the header photo, favicon and hero images exist', () => {
-  for (const f of ['favicon.svg', PHOTO.slice(1), 'images/arya/hero-kpi.png', 'images/arya/featured.png', 'images/ah/01-dashboard.jpg', 'images/ah/91-mobile-dashboard.jpg']) {
+test('the header photo, large photo, favicon and product images exist', () => {
+  for (const f of ['favicon.svg', 'apple-touch-icon.png', PHOTO.slice(1), PHOTO_LARGE.slice(1), 'images/arya/featured.png', 'images/ah/01-dashboard.jpg', 'images/ah/91-mobile-dashboard.jpg']) {
     assert.ok(existsSync(new URL(`../../public/${f}`, import.meta.url)), f);
   }
 });
@@ -104,9 +120,12 @@ test('Telegram contact is the confirmed handle', () => {
   assert.deepEqual(TELEGRAM, { handle: '@amiresn1999', url: 'https://t.me/amiresn1999' });
 });
 
-test('hero headline stays short', () => {
+test('hero stays short: one-line greeting, headline of at most 12 words, four real areas', () => {
   for (const lang of ['en', 'fa']) {
-    const text = ui[lang].valueProp.join(' ');
-    assert.ok(ui[lang].valueProp.length === 2 && text.split(/\s+/).length <= 8, text);
+    const h = ui[lang].hero;
+    assert.ok(h.title.split(/\s+/).length <= 12, h.title);
+    assert.equal(h.areas.length, 4);
+    assert.equal(ui[lang].process.steps.length, 4);
+    assert.equal(ui[lang].faq.items.length, 7);
   }
 });

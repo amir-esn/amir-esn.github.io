@@ -65,29 +65,38 @@ test('language switch keeps the page and sets RTL', async () => {
   await context.close();
 });
 
-test('theme toggle switches and persists', async () => {
+test('header: section links, active marker and a mobile menu that closes after a choice', async () => {
   const { page, context } = await open('/');
-  const before = await page.getAttribute('html', 'data-theme');
-  await page.click('.tools .icon-btn');
-  const after = await page.getAttribute('html', 'data-theme');
-  assert.notEqual(after, before);
-  await page.reload();
-  assert.equal(await page.getAttribute('html', 'data-theme'), after);
+  for (const id of ['products', 'projects', 'services', 'about', 'contact']) assert.ok(await page.locator(`#site-nav a[href="/#${id}"]`).count(), id);
+  await page.evaluate(() => document.getElementById('about').scrollIntoView({ behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  assert.equal(await page.getAttribute('#site-nav a[aria-current="true"]', 'href'), '/#about');
   await context.close();
+  const m = await open('/fa/', { width: 360, height: 740 });
+  await m.page.click('.menu-btn');
+  assert.equal(await m.page.getAttribute('.menu-btn', 'aria-expanded'), 'true');
+  await m.page.click('#site-nav a[href="/fa/#services"]');
+  assert.equal(await m.page.isVisible('#site-nav'), false, 'menu closes after choosing a section');
+  await m.page.click('.menu-btn');
+  await m.page.keyboard.press('Escape');
+  assert.equal(await m.page.isVisible('#site-nav'), false, 'Esc closes the menu');
+  await m.context.close();
 });
 
-test('portfolio filter and case study page', async () => {
+test('products and technical projects on the home page', async () => {
   const { page, context } = await open('/');
-  await page.click('#portfolio button:has-text("Full-Stack")');
-  const fullstack = await page.textContent('#portfolio');
-  assert.match(fullstack, /Source code for client and product work is private/);
-  assert.equal(await page.locator('#portfolio .card-private').count(), 1, 'appointment shown as private');
-  assert.ok(await page.locator('#portfolio .card:has-text("Enterprise Messaging")').count(), 'messaging product card');
-  assert.match(await page.locator('#portfolio .card-private .card-link').first().getAttribute('href'), /^mailto:.*Request%20a%20demo/);
-  await page.click('#portfolio button:has-text("All")');
-  await page.click('#featured a:has-text("View case study")');
+  assert.equal(await page.locator('#products .product-card').count(), 4);
+  assert.equal(await page.locator('#products .product-card.is-wide').count(), 1, 'A&H is the large card');
+  assert.match(await page.locator('#products .is-private a:has-text("Request a demo")').getAttribute('href'), /^mailto:.*Request%20a%20demo/);
+  assert.ok(await page.locator('#products a[href="/demo/?lang=en"]').count(), 'Arya live demo');
+  assert.ok(await page.locator('#products a[href="https://github.com/amirhoseinesnaasharan/arya-trade-management-showcase"]').count(), 'Arya showcase');
+  assert.equal(await page.locator('#products .is-wide a[href*="github.com"]').count(), 0, 'no source link for A&H');
+  assert.equal(await page.locator('#projects .project-card').count(), 4);
+  assert.equal(await page.locator('#projects .project-card a[href^="https://github.com/amirhoseinesnaasharan/"]').count(), 4);
+  assert.match(await page.getAttribute('#projects .head-link', 'href'), /tab=repositories/);
+  await page.click('#products .product-card:has-text("Arya") a:has-text("View details")');
   await page.waitForURL('**/projects/arya-trade-management/');
-  for (const h of ['Business problem', 'Solution', 'Features', 'Technologies', 'Architecture', 'Business value', 'Screenshots']) {
+  for (const h of ['The problem', 'The approach', 'Features', 'Technology', 'How it’s built', 'Where it helps', 'Screenshots']) {
     assert.ok(await page.locator(`h2:has-text("${h}")`).count(), h);
   }
   const broken = await page.evaluate(async () => {
@@ -96,6 +105,21 @@ test('portfolio filter and case study page', async () => {
     return imgs.filter((i) => !i.naturalWidth).map((i) => i.src);
   });
   assert.deepEqual(broken, []);
+  await context.close();
+});
+
+test('FAQ answers start closed and open on click; the form explains errors kindly', async () => {
+  const { page, context } = await open('/fa/');
+  assert.equal(await page.locator('#faq details').count(), 7);
+  assert.equal(await page.locator('#faq details[open]').count(), 0);
+  await page.click('#faq details:first-child summary');
+  assert.equal(await page.locator('#faq details[open]').count(), 1);
+  await page.click('#contact-form button[type=submit]');
+  assert.equal(await page.locator('#contact-form .field-error').count(), 3);
+  assert.match(await page.textContent('#cf-name-error'), /لطفاً نامتان را بنویسید/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'cf-name');
+  await page.fill('#cf-name', 'Test');
+  assert.equal(await page.locator('#cf-name-error').count(), 0);
   await context.close();
 });
 
@@ -124,15 +148,16 @@ test('every internal link returns 200 and every page has a title', async () => {
 test('unknown address returns 404 with a helpful page', async () => {
   const { page, context, response } = await open('/no-such-page/');
   assert.equal(response.status(), 404);
-  assert.match(await page.textContent('h1'), /Page not found/);
+  assert.match(await page.textContent('h1'), /couldn’t be found/);
   assert.equal(await page.getAttribute('meta[name="robots"]', 'content'), 'noindex');
   await context.close();
 });
 
 test('mobile: menu works and nothing overflows horizontally', async () => {
-  for (const path of ['/', '/fa/', '/projects/arya-trade-management/', '/demo/', '/demo/?lang=fa']) {
-    const { page, context } = await open(path, { width: 360, height: 740 });
-    assert.equal(await overflow(page), 0, path);
+  for (const [path, width] of [['/', 320], ['/fa/', 360], ['/', 390], ['/fa/', 430], ['/fa/', 768], ['/', 1024], ['/projects/arya-trade-management/', 360], ['/fa/projects/ah-enterprise-platform/', 360], ['/demo/', 360], ['/demo/?lang=fa', 360]]) {
+    const { page, context } = await open(path, { width, height: 740 });
+    assert.equal(await overflow(page), 0, `${path} at ${width}px`);
+    if (width > 700) { await context.close(); continue; }
     if (!path.startsWith('/demo')) {
       assert.equal(await page.isVisible('#site-nav'), false);
       await page.click('.menu-btn');
@@ -222,28 +247,28 @@ test('demo: Persian view uses RTL and Persian digits', async () => {
   await context.close();
 });
 
-test('hero shows the real profile photo, value proposition and all calls to action', async () => {
-  for (const [path, texts] of [['/', ['Start a project', 'View portfolio', 'Open live demo', 'Request a consultation']], ['/fa/', ['شروع پروژه', 'دیدن نمونه‌کارها', 'باز کردن دموی آنلاین', 'درخواست مشاوره']]]) {
+test('hero shows the real profile photo, a short introduction and both calls to action', async () => {
+  for (const [path, texts] of [['/', ['Let’s discuss your project', 'Explore my work']], ['/fa/', ['گفت‌وگو درباره پروژه', 'مشاهده نمونه‌کارها']]]) {
     const { page, context } = await open(path);
     const hero = page.locator('.hero');
     for (const text of texts) assert.ok(await hero.locator(`a:has-text("${text}")`).count(), `${path}: ${text}`);
     assert.equal(await hero.locator('h1').count(), 1);
-    const loaded = await hero.locator('.hero-visual img').evaluateAll((imgs) => imgs.map((i) => i.complete && i.naturalWidth > 0));
-    assert.deepEqual(loaded, [true, true, true], 'main screenshot, KPI card and phone card');
+    assert.ok(await hero.locator('.photo-frame img').evaluate((i) => i.complete && i.naturalWidth > 0), 'profile photo loads');
+    for (const s of ['GitHub', 'Telegram', 'Email']) assert.ok(await hero.locator(`.social:has-text("${s}")`).count(), s);
     await context.close();
   }
 });
 
-test('A&H product page: every section, four calls to action in both languages, no source links', async () => {
+test('A&H product page: every section, demo and quote in the header, four calls to action at the end, no source links', async () => {
   const { page, context, errors } = await open('/projects/ah-enterprise-platform/');
   assert.match(await page.textContent('h1'), /A&H Enterprise Platform/);
-  assert.match(await page.textContent('.product-label'), /Commercial Software/);
+  assert.match(await page.textContent('.product-label'), /Commercial software/i);
   for (const id of ['overview', 'problems', 'features', 'modules', 'benefits', 'screenshots', 'tech', 'deployment', 'customization', 'licensing', 'demo']) {
     assert.equal(await page.locator(`section#${id} h2`).count(), 1, id);
   }
-  for (const label of ['Request a Demo', 'Request a Quote', 'Contact for Licensing', 'Request Customization']) {
-    const href = await page.locator(`.product-head .product-ctas a:has-text("${label}")`).getAttribute('href');
-    assert.match(href, /^mailto:/, label);
+  for (const label of ['Request a demo', 'Ask for a quote']) assert.match(await page.locator(`.detail-head .product-ctas a:has-text("${label}")`).getAttribute('href'), /^mailto:/, label);
+  for (const label of ['Request a demo', 'Ask for a quote', 'Ask about licensing', 'Request customization']) {
+    assert.match(await page.locator(`#demo a:has-text("${label}")`).getAttribute('href'), /^mailto:/, label);
   }
   assert.ok(await page.locator('.gallery figure').count() >= 14);
   assert.equal(await page.locator('.gallery figcaption').count(), await page.locator('.gallery figure').count());
@@ -252,8 +277,8 @@ test('A&H product page: every section, four calls to action in both languages, n
   assert.deepEqual(errors, []);
   await context.close();
   const fa = await open('/fa/projects/ah-enterprise-platform/');
-  for (const label of ['درخواست دمو', 'استعلام قیمت', 'تماس برای لایسنس', 'درخواست سفارشی‌سازی']) {
-    assert.ok(await fa.page.locator(`.product-head .product-ctas a:has-text("${label}")`).count(), label);
+  for (const label of ['درخواست دمو', 'استعلام قیمت', 'پرسش درباره لایسنس', 'درخواست سفارشی‌سازی']) {
+    assert.ok(await fa.page.locator(`#demo a:has-text("${label}")`).count(), label);
   }
   assert.match(await fa.page.textContent('.product-label'), /نرم‌افزار تجاری/);
   await fa.context.close();
@@ -262,11 +287,11 @@ test('A&H product page: every section, four calls to action in both languages, n
 test('header brand: profile photo and English name in both languages, links home', async () => {
   for (const path of ['/projects/arya-trade-management/', '/fa/projects/arya-trade-management/']) {
     const { page, context } = await open(path);
-    const brand = page.locator('.site-header .brand');
+    const brand = page.locator('.site-top .brand');
     assert.ok(await brand.locator('img.brand-avatar[src="/images/profile.jpg"]').evaluate((img) => img.naturalWidth > 0), 'real profile photo');
     assert.equal(await brand.locator('svg').count(), 0, 'no AE icon');
     assert.equal((await brand.locator('.brand-name').textContent()).trim(), 'Amirhosein Esnaasharan');
-    assert.equal((await brand.locator('.brand-role').textContent()).trim(), 'Full-Stack & AI Developer');
+    assert.equal((await brand.locator('.brand-role').textContent()).trim(), 'Software Developer');
     await brand.click();
     await page.waitForURL(path.startsWith('/fa') ? '**/fa/' : /\/$/);
     await context.close();
@@ -275,13 +300,13 @@ test('header brand: profile photo and English name in both languages, links home
   assert.equal(res.status(), 200);
 });
 
-test('home shows the commercial software section with a demo request', async () => {
+test('home shows the products section with demo requests', async () => {
   const { page, context } = await open('/');
-  const section = page.locator('#software');
+  const section = page.locator('#products');
   assert.match(await section.textContent(), /A&H Enterprise Platform/);
-  assert.match(await section.locator('a:has-text("Request a Demo")').first().getAttribute('href'), /^mailto:/);
+  assert.match(await section.locator('a:has-text("Request a demo")').first().getAttribute('href'), /^mailto:/);
   assert.match(await section.textContent(), /Enterprise Messaging & Collaboration Platform/);
-  assert.equal(await page.locator('#portfolio .card:has-text("A&H")').count(), 0, 'product is not repeated as a portfolio card');
+  assert.equal(await page.locator('#projects .project-card:has-text("A&H")').count(), 0, 'products are not repeated as technical projects');
   await context.close();
 });
 
@@ -328,9 +353,9 @@ test('demo: 50 saved products survive a refresh and the add form enforces the li
   await context.close();
 });
 
-test('Telegram link appears in contact, hire form and footer', async () => {
+test('Telegram link appears in the hero, contact section and footer', async () => {
   const { page, context } = await open('/fa/');
-  for (const scope of ['#contact', '#hire', '.site-footer']) {
+  for (const scope of ['.hero', '#contact .cta-card', '#contact .contact-ways', '.site-footer']) {
     assert.ok(await page.locator(`${scope} a[href="https://t.me/amiresn1999"]`).count(), scope);
   }
   assert.match(await page.textContent('#contact'), /@amiresn1999/);
@@ -344,11 +369,11 @@ test('messaging product page: sections, real screenshots, lightbox and no unconf
     assert.equal(await page.locator(`section#${id} h2`).count(), 1, id);
   }
   assert.equal(await page.locator('section#modules').count(), 0, 'no empty sections');
-  assert.equal(await page.locator('#features .checks li').count(), 14);
-  assert.match(await page.getAttribute('.project-cover img', 'src'), /01-dashboard\.webp$/);
+  assert.equal(await page.locator('#features .ticks li').count(), 14);
+  assert.match(await page.getAttribute('.cover-frame img', 'src'), /01-dashboard\.webp$/);
   assert.match(await page.getAttribute('.gallery figure:first-child img', 'src'), /03-active-chat\.webp$/);
   // Images keep their own aspect ratio.
-  const ratios = await page.locator('.project-cover img, .gallery img').evaluateAll(async (imgs) => {
+  const ratios = await page.locator('.cover-frame img, .gallery img').evaluateAll(async (imgs) => {
     await Promise.all(imgs.map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
     return imgs.map((i) => Math.abs(i.clientWidth / i.clientHeight - i.naturalWidth / i.naturalHeight));
   });

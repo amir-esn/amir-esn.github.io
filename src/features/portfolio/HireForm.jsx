@@ -1,37 +1,51 @@
 import { useState } from 'react';
-import { EMAIL, TELEGRAM, services } from '../../content/site.js';
+import { EMAIL } from '../../content/site.js';
 import { mailto } from '../../lib/route.js';
+import { Section, ContactCta, ContactWays } from './Sections.jsx';
 
-export default function HireForm({ t, lang }) {
-  const topics = [...services.map((s) => [s.id, s[lang][0]]), ['consultation', t.consultCta]];
-  const [form, setForm] = useState({ name: '', topic: topics[0][0], message: '' });
-  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+/**
+ * Contact section: call to action, other ways to reach me, and a short form.
+ * The form does not send anything itself: it opens the visitor's email app with the message filled in.
+ */
+export default function HireForm({ t }) {
+  const f = t.form;
+  const [form, setForm] = useState({ name: '', reach: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [opened, setOpened] = useState(false);
+  const set = (key) => (e) => { setForm({ ...form, [key]: e.target.value }); if (errors[key]) setErrors({ ...errors, [key]: undefined }); };
   const submit = (e) => {
     e.preventDefault();
-    const topic = topics.find(([id]) => id === form.topic)[1];
-    window.location.href = mailto(EMAIL, topic, `${form.message}\n\n${form.name}`);
+    const next = Object.fromEntries(Object.keys(form).filter((k) => !form[k].trim()).map((k) => [k, f.errors[k]]));
+    setErrors(next);
+    if (Object.keys(next).length) { document.getElementById(`cf-${Object.keys(next)[0]}`)?.focus(); return; }
+    window.location.href = mailto(EMAIL, `${f.subject}: ${form.name}`, `${form.message}\n\n${form.name}\n${form.reach}`);
+    setOpened(true);
   };
+  const field = (key, props) => (
+    <label htmlFor={`cf-${key}`}>{f[key]}
+      {props.rows
+        ? <textarea id={`cf-${key}`} name={key} value={form[key]} onChange={set(key)} aria-invalid={errors[key] ? 'true' : undefined} aria-describedby={errors[key] ? `cf-${key}-error` : undefined} {...props} />
+        : <input id={`cf-${key}`} name={key} value={form[key]} onChange={set(key)} aria-invalid={errors[key] ? 'true' : undefined} aria-describedby={errors[key] ? `cf-${key}-error` : undefined} {...props} />}
+      {errors[key] && <span id={`cf-${key}-error`} className="field-error">{errors[key]}</span>}
+    </label>
+  );
   return (
-    <section id="hire" className="section hire" aria-labelledby="hire-h">
-      <h2 id="hire-h">{t.sections.hire}</h2>
-      <div className="hire-grid">
-        <div>
-          <h3>{t.howTitle}</h3>
-          <ol className="steps">{t.hireSteps.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ol>
-        </div>
-        <form className="panel form" onSubmit={submit}>
-          <label>{t.form.name}<input name="name" required autoComplete="name" value={form.name} onChange={set('name')} /></label>
-          <label>{t.form.topic}
-            <select name="topic" value={form.topic} onChange={set('topic')}>
-              {topics.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-            </select>
-          </label>
-          <label>{t.form.message}<textarea name="message" required rows="5" value={form.message} onChange={set('message')} /></label>
-          <button className="btn" type="submit">{t.form.send}</button>
-          <p className="muted small">{t.form.note}</p>
-          <p className="direct small">{t.form.direct} <a href={`mailto:${EMAIL}`}><bdi>{EMAIL}</bdi></a> <span aria-hidden="true">·</span> <a href={TELEGRAM.url}>Telegram <bdi>{TELEGRAM.handle}</bdi></a></p>
+    <Section id="contact" className="contact">
+      <ContactCta t={t} />
+      <div className="contact-grid">
+        <ContactWays t={t} />
+        <form id="contact-form" className="contact-form reveal" onSubmit={submit} noValidate>
+          <h3>{f.title}</h3>
+          <div className="form-row">
+            {field('name', { autoComplete: 'name' })}
+            {field('reach', { autoComplete: 'email' })}
+          </div>
+          {field('message', { rows: 4 })}
+          <button className="btn" type="submit">{f.send}</button>
+          <p className="form-note">{f.note}</p>
+          {opened && <p className="form-status" role="status">{f.opened} <a href={`mailto:${EMAIL}`}><bdi>{EMAIL}</bdi></a></p>}
         </form>
       </div>
-    </section>
+    </Section>
   );
 }

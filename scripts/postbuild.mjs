@@ -2,7 +2,7 @@
 // a Content-Security-Policy meta tag, sitemap.xml and 404.html.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { caseStudies } from '../src/content/projects.js';
-import { ui, GITHUB, TELEGRAM, PONISHA, PHOTO } from '../src/content/site.js';
+import { ui, GITHUB, TELEGRAM, PONISHA, PHOTO_LARGE } from '../src/content/site.js';
 
 const SITE = 'https://amirhoseinesnaasharan.github.io';
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'";
@@ -15,7 +15,7 @@ function jsonLd(lang, path) {
   const other = ui[lang === 'fa' ? 'en' : 'fa'];
   const person = {
     '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE}/#person`,
-    name: t.name, alternateName: [other.name], url: `${SITE}/`, image: `${SITE}${PHOTO}`, jobTitle: t.role,
+    name: t.name, alternateName: [other.name], url: `${SITE}/`, image: `${SITE}${PHOTO_LARGE}`, jobTitle: t.role,
     sameAs: [GITHUB, TELEGRAM.url, PONISHA].filter(Boolean), knowsAbout: t.seo.knows,
   };
   const graph = [person];
@@ -77,7 +77,7 @@ for (const lang of ['en', 'fa']) {
   }
 }
 write('./demo/index.html', page(demo, { lang: 'en', path: '/demo/', title: 'Arya Trade Management | Interactive Demo', description: 'Front-end only interactive demo with fictional data: sales dashboard, products, customers, orders and inventory.' }));
-write('./404.html', page(site, { lang: 'en', path: '/404.html', title: 'Page not found', description: ui.en.intro, noindex: true }));
+write('./404.html', page(site, { lang: 'en', path: '/404.html', title: 'Page not found', description: ui.en.notFoundText, noindex: true }));
 writeFileSync(new URL('sitemap.xml', dist),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`postbuild: ${urls.length} indexed pages`);
